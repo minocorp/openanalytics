@@ -1,0 +1,18 @@
+export const en = {
+  title: "Projects",
+  create: "New project",
+  name: "Name",
+  site: "Address of the site",
+  siteAbout: "Only this address and its subdomains can send visits. Leave it empty to accept any.",
+  siteWrong: "Write an address like example.com",
+  submit: "Create project",
+  failed: "The project was not created. Try again.",
+  empty: "No projects yet",
+  emptyBody: "A project is one website, with its own visitors and numbers.",
+  noneToRead: "An administrator has to create one.",
+  inWeek: "In 7 days",
+  visitors: "Visitors",
+  activeUsers: "Active users",
+  newErrors: "New errors",
+  waiting: "No events yet",
+}

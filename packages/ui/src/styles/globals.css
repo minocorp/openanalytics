@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@source "../../../../apps/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
+
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
+
+  --color-desk: light-dark(oklch(0.965 0 0), oklch(0.175 0 0));
+  --color-paper: light-dark(oklch(1 0 0), oklch(0.215 0 0));
+  --color-float: light-dark(oklch(1 0 0), oklch(0.255 0 0));
+  --color-wash: light-dark(oklch(0.945 0 0), oklch(0.26 0 0));
+  --color-press: light-dark(oklch(0.92 0 0), oklch(0.31 0 0));
+
+  --color-shade: light-dark(oklch(0.24 0 0 / 0.3), oklch(0 0 0 / 0.6));
+
+  --color-ink: light-dark(oklch(0.24 0 0), oklch(0.94 0 0));
+  --color-ink-soft: light-dark(oklch(0.46 0 0), oklch(0.735 0 0));
+  --color-rule: light-dark(oklch(0.915 0 0), oklch(0.29 0 0));
+  --color-edge: light-dark(oklch(0.87 0 0), oklch(0.37 0 0));
+  --color-rule-strong: light-dark(oklch(0.63 0 0), oklch(0.55 0 0));
+
+  --color-pen: light-dark(oklch(0.5 0.205 266), oklch(0.68 0.155 266));
+  --color-pen-wash: light-dark(oklch(0.93 0.03 266), oklch(0.31 0.07 266));
+  --color-bad: light-dark(oklch(0.51 0.185 25), oklch(0.74 0.14 22));
+  --color-bad-wash: light-dark(oklch(0.95 0.02 25), oklch(0.3 0.06 22));
+  --color-good: light-dark(oklch(0.47 0.105 152), oklch(0.77 0.13 152));
+  --color-good-wash: light-dark(oklch(0.945 0.035 152), oklch(0.3 0.045 152));
+  --color-caution: light-dark(oklch(0.49 0.095 75), oklch(0.8 0.12 82));
+  --color-caution-wash: light-dark(oklch(0.95 0.045 88), oklch(0.31 0.045 80));
+
+  --color-series-1: light-dark(oklch(0.5 0.205 266), oklch(0.62 0.175 266));
+  --color-series-2: light-dark(oklch(0.67 0.175 45), oklch(0.68 0.165 45));
+  --color-series-3: light-dark(oklch(0.64 0.11 185), oklch(0.66 0.11 185));
+  --color-series-4: light-dark(oklch(0.74 0.145 80), oklch(0.69 0.135 82));
+  --color-series-5: light-dark(oklch(0.6 0.19 350), oklch(0.6 0.185 350));
+  --color-series-other: light-dark(oklch(0.68 0 0), oklch(0.58 0 0));
+
+  --color-heat-1: light-dark(oklch(0.955 0.018 266), oklch(0.255 0.03 266));
+  --color-heat-2: light-dark(oklch(0.9 0.045 266), oklch(0.3 0.06 266));
+  --color-heat-3: light-dark(oklch(0.845 0.075 266), oklch(0.35 0.09 266));
+  --color-heat-4: light-dark(oklch(0.785 0.105 266), oklch(0.4 0.12 266));
+  --color-heat-5: light-dark(oklch(0.725 0.135 266), oklch(0.45 0.15 266));
+
+  --font-sans: "Geist Variable", system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 26px;
+  --text-2xl--line-height: 32px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.08), 0 6px 20px rgb(0 0 0 / 0.12);
+
+  --spacing-control-sm: 26px;
+  --spacing-control: 32px;
+  --spacing-control-lg: 40px;
+}
+
+:root {
+  color-scheme: light dark;
+  scroll-padding-top: 64px;
+}
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --spacing-control-sm: 44px;
+    --spacing-control: 44px;
+    --spacing-control-lg: 44px;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-rule);
+  }
+  body {
+    background: var(--color-desk);
+    color: var(--color-ink);
+    font: 400 14px / 20px var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  :lang(ko) {
+    word-break: keep-all;
+  }
+  code {
+    font-size: 0.95em;
+  }
+  :is(
+    button,
+    summary,
+    [role="option"],
+    [role^="menuitem"],
+    [role="switch"],
+    [role="checkbox"],
+    [role="radio"]
+  ):not(:disabled, [data-disabled]) {
+    cursor: pointer;
+  }
+}
+
+@utility focus-pen {
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  &:focus-visible {
+    outline-color: var(--color-pen);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

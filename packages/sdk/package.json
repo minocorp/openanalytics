@@ -1,0 +1,24 @@
+{
+  "name": "@openanalytics/sdk",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": [
+    "./src/script.ts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./script": "./src/script.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "web-vitals": "^6.2.3"
+  },
+  "devDependencies": {
+    "@openanalytics/contract": "workspace:*",
+    "typescript": "~6.0.3"
+  }
+}

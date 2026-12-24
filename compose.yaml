@@ -1,0 +1,31 @@
+name: openanalytics
+
+services:
+  server:
+    image: ghcr.io/minocorp/openanalytics:latest
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/openanalytics
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      PROXIES: ${PROXIES:-0}
+      ADDRESS_HEADER: ${ADDRESS_HEADER:-}
+    ports: ["3000:3000"]
+
+  db:
+    image: postgres:19
+    restart: unless-stopped
+    shm_size: 256mb
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: openanalytics
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U postgres -d openanalytics
+      interval: 1s
+      retries: 60
+
+volumes:
+  db:

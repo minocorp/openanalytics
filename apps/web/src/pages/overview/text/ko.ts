@@ -1,0 +1,38 @@
+import type { en } from "./en"
+
+export const ko: typeof en = {
+  title: "개요",
+  online: (count) => `지금 ${count}명 접속 중`,
+  copy: "에이전트용으로 복사",
+  metrics: {
+    visitors: "방문자",
+    active_users: "활성 사용자",
+    sessions: "세션",
+    bounce_rate: "이탈률",
+    session_time: "세션당 머문 시간",
+    error_free_sessions: "에러 없는 세션",
+  },
+  before: "이전 기간",
+  released: (version) => `${version} 출시`,
+  note: (from, to, timeZone) => `${from} ~ ${to}, ${timeZone}. 오늘은 아직 진행 중입니다.`,
+  oncePerDay: "로그인하지 않은 방문자는 하루에 한 번씩 셉니다.",
+  tabs: {
+    page: "페이지",
+    entry_page: "들어온 페이지",
+    exit_page: "나간 페이지",
+    source: "유입",
+    campaign: "캠페인",
+    country: "국가",
+    browser: "브라우저",
+    os: "OS",
+    device: "기기",
+    version: "버전",
+  },
+  notCause: "함께 움직인다고 해서 하나가 다른 하나의 원인이라는 뜻은 아닙니다.",
+  moreErrors: "↓는 에러 난 세션의 비율이 나머지의 두 배 이상이고 우연으로 보기 어려운 곳입니다.",
+  nothing: "이 기간에는 없습니다",
+  nobody: "조건에 맞는 사람이 없습니다",
+  nobodyBody: "필터를 지우거나 기간을 늘려 보세요.",
+  noVisits: "아직 방문이 없습니다",
+  small: "30명이 안 되면 변화율에 큰 뜻이 없어 이전 숫자를 그대로 보여줍니다.",
+}

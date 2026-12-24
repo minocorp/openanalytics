@@ -1,0 +1,23 @@
+{
+  "name": "@openanalytics/cli",
+  "version": "0.0.0",
+  "private": true,
+  "bin": {
+    "openanalytics": "./src/main.ts"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@openanalytics/contract": "workspace:*",
+    "@orpc/client": "^1.17.4",
+    "@orpc/openapi-client": "^1.17.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+storybook-static
+test-results
+*.log
+*.tsbuildinfo
+.DS_Store
+.env*
+.tanstack
+.claude

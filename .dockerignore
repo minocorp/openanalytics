@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/test-results
+**/storybook-static
+.git
+.claude
+docs
+.github
+charts

@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "sortImports": {
+    "groups": [["builtin", "external"], "internal", ["parent", "sibling", "index"]],
+    "internalPattern": ["@/", "@openanalytics/"]
+  },
+  "sortTailwindcss": {
+    "stylesheet": "./packages/ui/src/styles/globals.css",
+    "functions": ["cn", "cva"]
+  },
+  "ignorePatterns": ["routeTree.gen.ts", "apps/server/migrations", "*.md", "charts/*/templates"]
+}

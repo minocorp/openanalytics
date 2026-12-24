@@ -1,0 +1,43 @@
+{
+  "name": "@openanalytics/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/main.ts",
+    "migration": "drizzle-kit generate",
+    "start": "bun src/main.ts",
+    "test": "bun test",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@better-auth/api-key": "^1.7.32",
+    "@better-auth/passkey": "^1.7.32",
+    "@ip-location-db/dbip-country-mmdb": "^2.3.2026060120",
+    "@jridgewell/trace-mapping": "^0.3.31",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@openanalytics/contract": "workspace:*",
+    "@openanalytics/sdk": "workspace:*",
+    "@orpc/json-schema": "^1.17.4",
+    "@orpc/openapi": "^1.17.4",
+    "@orpc/server": "^1.17.4",
+    "@orpc/zod": "^1.17.4",
+    "better-auth": "^1.7.32",
+    "bowser": "^2.15.1",
+    "drizzle-orm": "^0.45.4",
+    "isbot": "^5.2.6",
+    "maxmind": "^5.1.1",
+    "oxc-parser": "^0.164.0",
+    "pg": "^8.23.1",
+    "pg-copy-streams": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/bun": "^1.5.0",
+    "@types/pg": "^8.23.1",
+    "@types/pg-copy-streams": "^1.2.5",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "~6.0.3"
+  }
+}
