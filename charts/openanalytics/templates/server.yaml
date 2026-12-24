@@ -33,10 +33,18 @@ spec:
         - name: server
           image: {{ .Values.image.repository }}:{{ include "openanalytics.tag" . }}
           env:
+            {{- if .Values.postgres.enabled }}
             - name: POSTGRES_PASSWORD
               {{- include "openanalytics.password" . | nindent 14 }}
             - name: DATABASE_URL
               value: postgres://openanalytics:$(POSTGRES_PASSWORD)@openanalytics-postgres:5432/openanalytics
+            {{- else }}
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secret }}
+                  key: DATABASE_URL
+            {{- end }}
             - name: PUBLIC_URL
               value: {{ include "openanalytics.url" . | quote }}
             - name: PROXIES
