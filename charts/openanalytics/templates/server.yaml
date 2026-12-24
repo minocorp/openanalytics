@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openanalytics
+  labels:
+    {{- include "openanalytics.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+spec:
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      {{- include "openanalytics.selector" . | nindent 6 }}
+      app.kubernetes.io/component: server
+  template:
+    metadata:
+      labels:
+        {{- include "openanalytics.selector" . | nindent 8 }}
+        app.kubernetes.io/component: server
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: server
+          image: {{ .Values.image.repository }}:{{ include "openanalytics.tag" . }}
+          env:
+            - name: POSTGRES_PASSWORD
+              {{- include "openanalytics.password" . | nindent 14 }}
+            - name: DATABASE_URL
+              value: postgres://openanalytics:$(POSTGRES_PASSWORD)@openanalytics-postgres:5432/openanalytics
+            - name: PUBLIC_URL
+              value: {{ include "openanalytics.url" . | quote }}
+            - name: PROXIES
+              value: {{ .Values.proxies | quote }}
+            - name: ADDRESS_HEADER
+              value: {{ .Values.addressHeader | quote }}
+          ports:
+            - name: http
+              containerPort: 3000
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 2
+            failureThreshold: 150
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            {{- include "openanalytics.restricted" . | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: openanalytics
+  labels:
+    {{- include "openanalytics.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "openanalytics.selector" . | nindent 4 }}
+    app.kubernetes.io/component: server
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http

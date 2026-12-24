@@ -1,0 +1,7 @@
+apiVersion: v2
+name: openanalytics
+description: Visits, behavior and errors of your sites on your own server, for people and agents
+type: application
+version: 0.1.0
+appVersion: 0.1.0
+home: https://github.com/minocorp/openanalytics

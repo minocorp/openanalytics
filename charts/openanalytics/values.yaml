@@ -1,0 +1,43 @@
+image:
+  repository: ghcr.io/minocorp/openanalytics
+  tag: ""
+
+url: ""
+proxies: 1
+addressHeader: ""
+
+secret: openanalytics
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+
+ingress:
+  enabled: true
+  className: ""
+  annotations: {}
+  tls: []
+
+postgres:
+  image: postgres:19
+  storageClassName: ""
+  storage: 10Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      memory: 2Gi
+
+backup:
+  enabled: false
+  schedule: "17 18 * * *"
+  image: amazon/aws-cli:2.44.8
+  bucket: ""
+  endpoint: ""
+  region: auto
+
+extraObjects: []

@@ -1,0 +1,83 @@
+{{- with .Values.backup }}
+{{- if .enabled }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: openanalytics-backup
+  labels:
+    {{- include "openanalytics.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: backup
+spec:
+  schedule: {{ .schedule | quote }}
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            {{- include "openanalytics.selector" $ | nindent 12 }}
+            app.kubernetes.io/component: backup
+        spec:
+          enableServiceLinks: false
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            runAsGroup: 999
+            fsGroup: 999
+            seccompProfile:
+              type: RuntimeDefault
+          initContainers:
+            - name: dump
+              image: {{ $.Values.postgres.image }}
+              command: [pg_dump, --format=custom, --file=/backup/openanalytics.dump]
+              env:
+                - name: PGHOST
+                  value: openanalytics-postgres
+                - name: PGUSER
+                  value: openanalytics
+                - name: PGPASSWORD
+                  {{- include "openanalytics.password" $ | nindent 18 }}
+              securityContext:
+                {{- include "openanalytics.restricted" $ | nindent 16 }}
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+          containers:
+            - name: upload
+              image: {{ .image }}
+              command:
+                - sh
+                - -euc
+                - aws s3 cp /backup/openanalytics.dump "s3://$BUCKET/$(date -u +%Y-%m-%dT%H%M%SZ).dump" --no-progress
+              env:
+                - name: HOME
+                  value: /backup
+                - name: BUCKET
+                  value: {{ required "backup.bucket is required" .bucket | quote }}
+                - name: AWS_ENDPOINT_URL
+                  value: {{ .endpoint | quote }}
+                - name: AWS_REGION
+                  value: {{ .region | quote }}
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ $.Values.secret }}
+                      key: BACKUP_ACCESS_KEY_ID
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ $.Values.secret }}
+                      key: BACKUP_SECRET_ACCESS_KEY
+              securityContext:
+                {{- include "openanalytics.restricted" $ | nindent 16 }}
+              volumeMounts:
+                - name: backup
+                  mountPath: /backup
+          volumes:
+            - name: backup
+              emptyDir: {}
+{{- end }}
+{{- end }}
