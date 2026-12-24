@@ -64,6 +64,8 @@ helm install openanalytics charts/openanalytics -n openanalytics --set url=https
 kubectl -n openanalytics logs deploy/openanalytics
 ```
 
+이미 쓰는 Postgres가 있으면 `postgres.enabled=false`로 두고 Secret에 `DATABASE_URL`을 넣는다. 백업은 그 Postgres에서 한다.
+
 ## 개발
 
 [Bun](https://bun.sh)과 Docker가 필요하다.

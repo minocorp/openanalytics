@@ -1,5 +1,5 @@
 {{- with .Values.backup }}
-{{- if .enabled }}
+{{- if and $.Values.postgres.enabled .enabled }}
 apiVersion: batch/v1
 kind: CronJob
 metadata:
